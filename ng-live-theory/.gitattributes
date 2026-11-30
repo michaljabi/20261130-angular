@@ -1,0 +1,10 @@
+# Normalize all text files to LF in repo AND working tree (Mac + Windows), overrides core.autocrlf
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.{cmd,bat} text eol=crlf
+
+# Binary
+*.{png,jpg,jpeg,gif,webp,avif,ico} binary
+*.{woff,woff2,ttf,otf,eot} binary
+*.pdf binary

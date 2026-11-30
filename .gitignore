@@ -1,0 +1,4 @@
+.idea
+*.pdf
+node_modules
+dist
