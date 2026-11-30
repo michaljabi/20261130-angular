@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 
+const DEFAULT_TITLE = 'Portal Aukcyjny';
+
 @Component({
   imports: [],
   selector: 'app-header',
@@ -7,20 +9,21 @@ import { Component } from '@angular/core';
   template: `
     <header class="mb-2 p-5 bg-warning">
       <!-- <h1 (mouseover)="myTitle = 'test'">{{ myTitle }} {{ 12 + 6 * 2 }}</h1> -->
-      <h1 (click)="changeTitle()">{{ myTitle }}</h1>
+      <h1 (click)="toggleTitle()">{{ myTitle }}</h1>
       <em>funkcja Kup Teraz, już działa ! </em>
     </header>
   `,
 })
 export class HeaderComponent {
-  myTitle = 'Portal Aukcyjny';
+  myTitle = DEFAULT_TITLE;
 
   // changeTitle(otherTitle?: string) {
-  changeTitle() {
-    if (this.myTitle === 'Portal Aukcyjny') {
-      this.myTitle = 'Portal do Kupowania';
-    } else {
-      this.myTitle = /*otherTitle ??*/ 'Portal Aukcyjny';
-    }
+  toggleTitle() {
+    // if (this.myTitle === 'Portal Aukcyjny') {
+    //   this.myTitle = 'Portal do Kupowania';
+    // } else {
+    //   this.myTitle = /*otherTitle ??*/ 'Portal Aukcyjny';
+    // }
+    this.myTitle = this.myTitle === DEFAULT_TITLE ? 'Portal do Kupowania' : DEFAULT_TITLE;
   }
 }
