@@ -16,6 +16,10 @@ describe('HeaderComponent', () => {
   });
 
   it('should create', () => {
+
+    // ANTI PATTERN:
+    component.myTitle = '??'
+
     expect(component).toBeTruthy();
   });
 });
