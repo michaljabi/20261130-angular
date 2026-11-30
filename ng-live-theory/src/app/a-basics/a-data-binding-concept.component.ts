@@ -66,6 +66,7 @@ export class ADataBindingConceptComponent {
   increment = signal(0);
 
   handleButtonClick() {
+    // debugger;
     this.increment.update((v) => v + 1);
   }
 }
