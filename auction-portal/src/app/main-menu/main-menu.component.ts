@@ -7,7 +7,8 @@ import { Component, signal } from '@angular/core';
   template: `
     <nav class="navbar navbar-expand-lg navbar-light bg-light px-3 mb-3">
       <!-- <button (click)="isMenuShown = !isMenuShown" class="navbar-toggler" type="button"> -->
-      <button (click)="isMenuShown.set(!isMenuShown())" class="navbar-toggler" type="button">
+      <!-- <button (click)="isMenuShown.set(!isMenuShown())" class="navbar-toggler" type="button"> -->
+      <button (click)="isMenuShown.update((value) => !value)" class="navbar-toggler" type="button">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" [class.show]="isMenuShown()">
