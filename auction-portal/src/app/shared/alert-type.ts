@@ -1,0 +1,1 @@
+export type AlertType = 'primary' | 'secondary' | 'info' | 'danger' | 'warning';

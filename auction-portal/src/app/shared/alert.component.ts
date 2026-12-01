@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import type { AlertType } from './alert-type';
 
 @Component({
   imports: [],
@@ -11,6 +12,7 @@ import { Component, input } from '@angular/core';
   `,
 })
 export class AlertComponent {
-  myMessage = input<string>('', { alias: 'text' });
-  type = input<string>('info');
+  // myMessage = input<string>('', { alias: 'text' });
+  myMessage = input.required<string>({ alias: 'text' });
+  type = input<AlertType>('info');
 }
