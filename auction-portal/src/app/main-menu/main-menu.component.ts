@@ -1,5 +1,10 @@
 import { Component, signal } from '@angular/core';
 
+
+// Czemu nie ?:
+// type MenuItem = {
+
+// To może być type, ale `interface` może być TYLKO obiektowy.
 interface MenuItem {
   link: string;
   title: string;
