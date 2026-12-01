@@ -6,10 +6,10 @@ import { Component, input } from '@angular/core';
   styles: ``,
   template: `
     <div class="alert alert-info" role="alert">
-      {{ text() }}
+      {{ myMessage() }}
     </div>
   `,
 })
 export class AlertComponent {
-  text = input<string>('');
+  myMessage = input<string>('', { alias: 'text' } );
 }
