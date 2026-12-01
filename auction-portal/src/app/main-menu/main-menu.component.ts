@@ -1,5 +1,10 @@
 import { Component, signal } from '@angular/core';
 
+interface MenuItem {
+  link: string;
+  title: string;
+}
+
 @Component({
   imports: [],
   selector: 'app-main-menu',
@@ -13,15 +18,11 @@ import { Component, signal } from '@angular/core';
       </button>
       <div class="collapse navbar-collapse" [class.show]="isMenuShown()">
         <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link" href="/auctions">Aukcje</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/promotions">Promocje</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/advices">Podpowiadamy</a>
-          </li>
+          @for (i of menuItems; track i.link) {
+            <li class="nav-item">
+              <a class="nav-link" [href]="i.link">{{i.title}}</a>
+            </li>
+          }
         </ul>
       </div>
     </nav>
@@ -29,4 +30,10 @@ import { Component, signal } from '@angular/core';
 })
 export class MainMenuComponent {
   isMenuShown = signal(false);
+
+  menuItems: MenuItem[] = [
+    { link: '/auctions', title: 'Aukcje' },
+    { link: '/promotions', title: 'Promocje' },
+    { link: '/advices', title: 'Podpowiadamy' },
+  ];
 }

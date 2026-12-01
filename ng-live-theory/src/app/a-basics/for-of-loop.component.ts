@@ -48,7 +48,7 @@ export class ForOfLoopComponent implements OnInit {
     { amount: 10, name: 'cherries' },
   ];
 
-  protected readonly stateFruits = signal(this.fruits);
+  protected readonly stateFruits = signal<Fruit[]>(this.fruits);
 
   ngOnInit(): void {
     setTimeout(() => {
