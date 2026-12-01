@@ -51,7 +51,7 @@ export class MainMenuComponent {
 
   menuItems: MenuItem[] = [
     { link: '/auctions', title: 'Aukcje' },
-    { link: '/promotions', title: 'Promocje' },
+    { link: '/auctions/promo', title: 'Promocje' },
     { link: '/advices', title: 'Podpowiadamy' },
   ];
 }

@@ -6,7 +6,7 @@ export const serverRoutes: ServerRoute[] = [
     // Widok jest w całości "renderowany" po stronie klienta (przeglądarki - za pomocą JS -> HTML + CSS)
     // klasyczny SPA (Single Page Application)
     // przykład: wszystko za login wallem - co nie potrzebuje SEO, etc.
-    path: 'promotions',
+    path: 'auctions/promo',
     renderMode: RenderMode.Client,
   },
   {
