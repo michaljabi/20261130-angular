@@ -1,6 +1,5 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, effect, input } from '@angular/core';
 import type { AlertType } from './alert-type';
-
 
 // outer scope:
 // function type() {}
@@ -20,5 +19,15 @@ export class AlertComponent {
   type = input<AlertType>('info');
 
   // stan wyliczany na podstawie `type()`
-  alertClass = computed(() => 'alert-' + this.type())
+  alertClass = computed(() => 'alert-' + this.type());
+
+  // reagowanie na zmianę sygnału:
+  // efekt uboczny
+  // nie interesuje mnie obliczenie `nowego stanu` - tylko odczytanie `type()` i wywołanie efektu ubocznego
+  effectTest = effect(() => {
+    console.log('Sygnał alertClass = ', this.alertClass(), ', właśnie się zmienił !');
+    // jeśli type było by wirtable to:
+    // this.type.set('alert')
+    // spowoduje nieszkończoną pętle wywołań ? (TODO: do sprawdzenia.)
+  });
 }
