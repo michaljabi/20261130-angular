@@ -2,11 +2,10 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
 import { MainMenuComponent } from './main-menu/main-menu.component';
-import { AlertComponent } from './shared/alert.component';
 import { AlertType } from './shared/alert-type';
 
 @Component({
-  imports: [RouterOutlet, HeaderComponent, MainMenuComponent, AlertComponent],
+  imports: [RouterOutlet, HeaderComponent, MainMenuComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
