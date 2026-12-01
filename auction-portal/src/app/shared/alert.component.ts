@@ -5,11 +5,12 @@ import { Component, input } from '@angular/core';
   selector: 'app-alert',
   styles: ``,
   template: `
-    <div class="alert alert-info" role="alert">
+    <div class="alert" [class]="'alert-' + type()" role="alert">
       {{ myMessage() }}
     </div>
   `,
 })
 export class AlertComponent {
-  myMessage = input<string>('', { alias: 'text' } );
+  myMessage = input<string>('', { alias: 'text' });
+  type = input<string>('info');
 }
