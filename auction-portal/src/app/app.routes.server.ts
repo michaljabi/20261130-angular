@@ -19,8 +19,7 @@ export const serverRoutes: ServerRoute[] = [
     // vs:
     // SSR = Server Side Rednering
     // Za każdym requestem komponent strony jest zaincjowany za aktualnymi danymi z serwea
-    // przykład: strona /blog, /aukcje 
+    // przykład: strona /blog, /aukcje
     // renderMode: RenderMode.Server, (Faktyczna hydracja)
   },
-
 ];

@@ -1,0 +1,15 @@
+### all auctions
+
+GET http://localhost:3000/auctions
+
+
+### Add new auction:
+
+POST http://localhost:3000/auctions
+Content-Type: application/json
+
+{
+    "title": "Smartfon 2",
+    "imgUrl": "https://picsum.photos/id/231/600/600",
+    "price": 3800
+}
