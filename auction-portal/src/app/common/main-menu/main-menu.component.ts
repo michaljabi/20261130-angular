@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-
+import { Component, signal, ViewEncapsulation } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 // Czemu nie ?:
 // type MenuItem = {
@@ -11,9 +11,21 @@ interface MenuItem {
 }
 
 @Component({
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-main-menu',
-  styles: ``,
+  styles: `
+    .nav-link.active {
+      color: orangered;
+    }
+    /*
+    Jeśli ViewEncapsulation.None,
+    ale to czysto "labolatoryjnie", bo globalne style chcemy mieć w pliku src/styles.css
+    a.nav-link.active[data-link] {
+      color: red;
+    }
+    */
+  `,
+  // encapsulation: ViewEncapsulation.None,
   template: `
     <nav class="navbar navbar-expand-lg navbar-light bg-light px-3 mb-3">
       <!-- <button (click)="isMenuShown = !isMenuShown" class="navbar-toggler" type="button"> -->
@@ -25,7 +37,8 @@ interface MenuItem {
         <ul class="navbar-nav">
           @for (i of menuItems; track i.link) {
             <li class="nav-item">
-              <a class="nav-link" [href]="i.link">{{i.title}}</a>
+              <!-- tutaj przy ViewEncapsulation.None był  data-link ! -->
+              <a class="nav-link" [routerLink]="i.link" routerLinkActive="active">{{ i.title }}</a>
             </li>
           }
         </ul>

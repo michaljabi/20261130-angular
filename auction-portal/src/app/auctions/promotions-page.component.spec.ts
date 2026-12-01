@@ -1,0 +1,21 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PromotionsPageComponent } from './promotions-page.component';
+
+describe('PromotionsPageComponent', () => {
+  let component: PromotionsPageComponent;
+  let fixture: ComponentFixture<PromotionsPageComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [PromotionsPageComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(PromotionsPageComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
