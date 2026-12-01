@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, Signal, signal, WritableSignal } from '@angular/core';
 import { SharedModule } from '../shared/shared.module';
 
 @Component({
@@ -38,9 +38,12 @@ import { SharedModule } from '../shared/shared.module';
   styles: ``,
 })
 export class SignalComputed {
-  count = signal(2);
-  computedCount = computed(() => this.count() * 2);
-  exponentialCount = computed(() => this.count() * this.count());
+  // WRITABLE:
+  count: WritableSignal<number> = signal(2);
+
+  // READ ONLY!
+  computedCount: Signal<number> = computed(() => this.count() * 2);
+  exponentialCount: Signal<number> = computed(() => this.count() * this.count());
 
   handleUpdateCount(value: number) {
     this.count.update((c) => c + value);

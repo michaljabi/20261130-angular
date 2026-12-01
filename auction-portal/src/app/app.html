@@ -10,7 +10,7 @@
   <!-- {{ title }} -->
 
   <app-alert text="Hello message!" type="danger" />
-  <app-alert [text]="title()" />
+  <app-alert [text]="title()" [type]="alertType()"/>
   <div>[podstrona]</div>
   <router-outlet />
 </main>
