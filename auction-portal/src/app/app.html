@@ -8,6 +8,9 @@
 <main class="container">
   <app-main-menu />
   <!-- {{ title }} -->
+
+  <app-alert text="Treść 1 komunikatu" />
+  <app-alert [text]="title()" />
   <div>[podstrona]</div>
   <router-outlet />
 </main>
