@@ -35,7 +35,7 @@ import { SharedModule } from '../shared/shared.module';
     </div>
   `,
   // stan będzie "ulotny" jeśli odkomentujesz:
-  // providers: [VegetableService],
+  providers: [VegetableService],
 })
 export class CommunicateWithLongDistanceComponent {
   // Korzystamy z Dependency Injections:

@@ -6,6 +6,9 @@ import { computed, Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class VegetableService {
+  // _veg
+
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements
   #vegetables = signal(['lettuce', 'tomato', 'cucumber']);
   // odcinamy mu możliwość edycji
   vegetables = this.#vegetables.asReadonly();

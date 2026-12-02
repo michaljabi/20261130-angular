@@ -24,5 +24,6 @@ import { VegetableService } from './vegetable.service';
   ],
 })
 export class InterestedComponent {
-  vegetableService = inject(VegetableService);
+  // vegetableService = inject(VegetableService, { skipSelf: true });
+  vegetableService = inject(VegetableService, { skipSelf: true });
 }
