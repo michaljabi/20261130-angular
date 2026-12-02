@@ -1,7 +1,7 @@
 import { HttpClient, httpResource, HttpResourceRef } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { AuctionItem } from './auction-item';
-import { Observable } from 'rxjs/internal/Observable';
+import { Observable } from 'rxjs';
 
 // REST API bridge do aukcji do API backendowego
 // Stateless service.
