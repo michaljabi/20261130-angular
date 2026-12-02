@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { FormField, form, minLength, required } from '@angular/forms/signals';
 import { SharedModule } from '../shared/shared.module';
+import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-signal-driven-form',
-  imports: [FormField, SharedModule],
+  imports: [FormField, SharedModule, JsonPipe],
   template: `
     <app-source-file path="app/d-forms/signal-driven-form.component.ts" />
     <h2 class="is-3">🆕 Signal driven forms</h2>
@@ -55,6 +56,10 @@ import { SharedModule } from '../shared/shared.module';
           {{ errorMessage() }}
         </div>
       }
+
+      <pre>
+        {{ formModel() | json }}
+      </pre>
     </form>
   `,
 })
@@ -66,11 +71,26 @@ export class SignalDrivenFormComponent {
     name: '',
     post: '',
   });
-  protected readonly sampleForm = form(this.formModel, (model) => {
-    // pole "name" jest wymagane:
-    required(model.name, { message: 'to pole jest wymagane' });
-    // pole "post" musi mieć 20 znaków, ale zauważ, że nie jest wymagane:
-    minLength(model.post, 20, { message: 'min. 20 znaków' });
+  protected readonly sampleForm = form(
+    this.formModel,
+    (model) => {
+      // pole "name" jest wymagane:
+      required(model.name, { message: 'to pole jest wymagane' });
+      // pole "post" musi mieć 20 znaków, ale zauważ, że nie jest wymagane:
+      minLength(model.post, 20, { message: 'min. 20 znaków' });
+    },
+    {
+      submission: {
+        action: async (value) => {
+          console.log(value);
+        },
+      },
+    },
+  );
+
+  effectInifiniteLoop = effect(() => {
+    console.log('oh no!');
+    // this.formModel.set({ ...this.formModel() });
   });
 
   handleFormSubmit(event: Event): void {

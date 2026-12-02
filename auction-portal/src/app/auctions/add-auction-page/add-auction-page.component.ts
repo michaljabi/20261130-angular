@@ -1,26 +1,34 @@
-import { Component } from '@angular/core';
+import { JsonPipe } from '@angular/common';
+import { Component, computed, signal } from '@angular/core';
+import { form, FormField, FormRoot, required, min, max } from '@angular/forms/signals';
 
 @Component({
-  imports: [],
+  imports: [FormRoot, FormField, JsonPipe],
   styles: ``,
   template: `
     <section class="mt-2 row">
       <div class="col-6">
-        <img
-          class="img-thumbnail"
-          alt="Podgląd fotografii"
-          [src]="'https://picsum.photos/id/1/600/600'"
-        />
+        <img class="img-thumbnail" alt="Podgląd fotografii" [src]="imgUrl()" />
       </div>
       <div class="col-6">
-        <form>
+        <form [formRoot]="auctionForm">
           <div class="form-group">
+            @let title = auctionForm.title();
             <label for="auctionTitle">Nazwa aukcji</label>
             <div class="input-group mb-3">
               <div class="input-group-prepend">
                 <span class="input-group-text"> 📝 </span>
               </div>
-              <input id="auctionTitle" type="text" name="title" class="form-control" />
+              <input
+                id="auctionTitle"
+                type="text"
+                [formField]="auctionForm.title"
+                class="form-control"
+                [class.is-invalid]="title.touched() && title.invalid()"
+              />
+              @for (error of title.errors(); track error.kind) {
+                <div class="invalid-feedback">{{ error.message }}</div>
+              }
             </div>
           </div>
           <div class="form-group">
@@ -29,17 +37,36 @@ import { Component } from '@angular/core';
               <div class="input-group-prepend">
                 <span class="input-group-text"> 💲 </span>
               </div>
-              <input id="auctionPrice" type="number" name="price" class="form-control" />
+              <input
+                id="auctionPrice"
+                type="number"
+                [formField]="auctionForm.price"
+                class="form-control"
+              />
             </div>
           </div>
 
           <div class="form-group">
             <label for="img">Zdjecie</label>
             <div class="input-group mb-3">
+              @let imgId = auctionForm.imgId();
               <div class="input-group-prepend">
                 <span class="input-group-text"> 📸 </span>
               </div>
-              <input id="img" type="number" name="imgUrl" class="form-control" />
+              <input
+                id="img"
+                type="number"
+                [formField]="auctionForm.imgId"
+                class="form-control"
+                [class.is-invalid]="imgId.touched() && imgId.invalid()"
+              />
+              @for (error of imgId.errors(); track error.kind) {
+                @if (error.kind === 'min') {
+                  <div class="invalid-feedback">Minimalna wartość to 1</div>
+                } @else {
+                  <div class="invalid-feedback">{{ error.message }}</div>
+                }
+              }
             </div>
           </div>
 
@@ -50,16 +77,42 @@ import { Component } from '@angular/core';
                 id="auctionDescription"
                 rows="5"
                 class="form-control"
-                name="description"
+                [formField]="auctionForm.desciption"
               ></textarea>
             </div>
           </div>
           <div class="d-flex justify-content-end">
-            <button class="btn btn-primary" type="submit">Dodaj aukcję</button>
+            <button
+              class="btn btn-primary"
+              [style.opacity]="auctionForm().invalid() ? 0.7 : 1"
+              type="submit"
+            >
+              Dodaj aukcję
+            </button>
           </div>
         </form>
       </div>
     </section>
   `,
 })
-export class AddAuctionPageComponent {}
+export class AddAuctionPageComponent {
+  auctionFormModel = signal({ title: '', imgId: 12, price: 0, desciption: '' });
+
+  imgUrl = computed(() => `https://picsum.photos/id/${this.auctionFormModel().imgId}/600/600`);
+
+  auctionForm = form(
+    this.auctionFormModel,
+    (schema) => {
+      required(schema.title, { message: 'Pole jest wymagane' });
+      min(schema.imgId, 1);
+      max(schema.imgId, 1084, { message: 'Maks możliwy to: 1084' });
+    },
+    {
+      submission: {
+        action: async () => {
+          console.log(this.auctionFormModel());
+        },
+      },
+    },
+  );
+}
