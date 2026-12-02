@@ -5,6 +5,7 @@ import { httpResource } from '@angular/common/http';
 import { AlertComponent } from '../shared/alert.component';
 import { AuctionCardComponent } from './auction-card/auction-card.component';
 import { AuctionsResourceService } from './auctions-resource.service';
+import { CartService } from './cart/cart.service';
 
 @Component({
   imports: [
@@ -25,7 +26,7 @@ import { AuctionsResourceService } from './auctions-resource.service';
         <div class="row">
           @for (auction of auctions.value(); track auction) {
             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-              <app-auction-card [auction]="auction" />
+              <app-auction-card [auction]="auction" (addToCart)="simulateAddToCart($event)" />
             </div>
           }
         </div>
@@ -40,6 +41,8 @@ import { AuctionsResourceService } from './auctions-resource.service';
 export class AuctionsPageComponent {
   private readonly auctionsResource = inject(AuctionsResourceService);
 
+  private readonly cartService = inject(CartService);
+
   auctions = this.auctionsResource.getAll();
   dateToday = new Date();
 
@@ -52,4 +55,10 @@ export class AuctionsPageComponent {
     }
     return 'Nieznany błąd....';
   });
+
+
+  simulateAddToCart(auction: AuctionItem) {
+    this.cartService.add(auction);
+  }
+
 }
