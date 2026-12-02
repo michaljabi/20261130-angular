@@ -2,13 +2,14 @@ import { HttpClient, httpResource, HttpResourceRef } from '@angular/common/http'
 import { inject, Service } from '@angular/core';
 import { AuctionItem } from './auction-item';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 // REST API bridge do aukcji do API backendowego
 // Stateless service.
 
 @Service() // dawniej (v21) @Injectable({ providedIn: 'root' })
 export class AuctionsResourceService {
-    private readonly AUCTION_URL = 'http://localhost:3000/auctions'
+    private readonly AUCTION_URL = `${environment.apiUrl}/auctions`;
     private readonly httpClient = inject(HttpClient)
 
 
