@@ -32,6 +32,13 @@
       "imgUrl": "https://picsum.photos/id/231/600/600",
       "price": 3800,
       "id": "B0KYHpsopyk"
+    },
+    {
+      "title": "Laptop Test",
+      "price": 5000,
+      "description": "zdjecie 8.",
+      "imgUrl": "https://picsum.photos/id/8/600/600",
+      "id": "xsGbHObReF8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

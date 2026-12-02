@@ -1,6 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot, required, min, max } from '@angular/forms/signals';
 import { AuctionItem } from '../auction-item';
+import { AuctionsResourceService } from '../auctions-resource.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 /* 
 interface AuctionModel {
@@ -109,6 +111,8 @@ type AuctionModel = Pick<AuctionItem, 'title' | 'price'> & { imgId: number; desc
 export class AddAuctionPageComponent {
   auctionFormModel = signal<AuctionModel>({ title: '', imgId: 12, price: 0, description: '' });
 
+  auctionResource = inject(AuctionsResourceService);
+
   imgUrl = computed(() => `https://picsum.photos/id/${this.auctionFormModel().imgId}/600/600`);
 
   auctionForm = form(
@@ -121,7 +125,21 @@ export class AddAuctionPageComponent {
     {
       submission: {
         action: async () => {
-          console.log(this.auctionFormModel());
+          // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring
+          const { title, price, description } = this.auctionFormModel();
+
+          // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer#property_definitions
+          this.auctionResource.add({ title, price, description, imgUrl: this.imgUrl() }).subscribe({
+            // https://rxjs.dev/guide/overview
+            next: (auction: AuctionItem) => {
+              console.log('DODANE!', auction);
+              this.auctionFormModel.set({ title: '', imgId: 12, price: 0, description: '' });
+              this.auctionForm().reset();
+            },
+            error: (error: HttpErrorResponse) => {
+              console.log(error);
+            },
+          });
         },
       },
     },
