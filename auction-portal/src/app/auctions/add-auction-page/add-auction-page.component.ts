@@ -1,9 +1,20 @@
-import { JsonPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { form, FormField, FormRoot, required, min, max } from '@angular/forms/signals';
+import { AuctionItem } from '../auction-item';
+
+/* 
+interface AuctionModel {
+  title: AuctionItem['title'];
+  imgId: number;
+  price: AuctionItem['price'];
+  description: string;
+} 
+*/
+
+type AuctionModel = Pick<AuctionItem, 'title' | 'price'> & { imgId: number; description: string };
 
 @Component({
-  imports: [FormRoot, FormField, JsonPipe],
+  imports: [FormRoot, FormField],
   styles: ``,
   template: `
     <section class="mt-2 row">
@@ -62,7 +73,7 @@ import { form, FormField, FormRoot, required, min, max } from '@angular/forms/si
               />
               @for (error of imgId.errors(); track error.kind) {
                 @if (error.kind === 'min') {
-                  <div class="invalid-feedback">Minimalna wartość to 1</div>
+                  <div class="invalid-feedback">Minimalna wartość to {{ $any(error).min }}</div>
                 } @else {
                   <div class="invalid-feedback">{{ error.message }}</div>
                 }
@@ -77,7 +88,7 @@ import { form, FormField, FormRoot, required, min, max } from '@angular/forms/si
                 id="auctionDescription"
                 rows="5"
                 class="form-control"
-                [formField]="auctionForm.desciption"
+                [formField]="auctionForm.description"
               ></textarea>
             </div>
           </div>
@@ -96,7 +107,7 @@ import { form, FormField, FormRoot, required, min, max } from '@angular/forms/si
   `,
 })
 export class AddAuctionPageComponent {
-  auctionFormModel = signal({ title: '', imgId: 12, price: 0, desciption: '' });
+  auctionFormModel = signal<AuctionModel>({ title: '', imgId: 12, price: 0, description: '' });
 
   imgUrl = computed(() => `https://picsum.photos/id/${this.auctionFormModel().imgId}/600/600`);
 
