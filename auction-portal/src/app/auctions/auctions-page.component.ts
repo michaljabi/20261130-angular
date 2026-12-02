@@ -1,9 +1,10 @@
-import { DatePipe, /* LowerCasePipe, TitleCasePipe, UpperCasePipe */ } from '@angular/common';
-import { Component, computed } from '@angular/core';
+import { DatePipe /* LowerCasePipe, TitleCasePipe, UpperCasePipe */ } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
 import type { AuctionItem } from './auction-item';
 import { httpResource } from '@angular/common/http';
 import { AlertComponent } from '../shared/alert.component';
 import { AuctionCardComponent } from './auction-card/auction-card.component';
+import { AuctionsResourceService } from './auctions-resource.service';
 
 @Component({
   imports: [
@@ -37,8 +38,10 @@ import { AuctionCardComponent } from './auction-card/auction-card.component';
   `,
 })
 export class AuctionsPageComponent {
+  private readonly auctionsResource = inject(AuctionsResourceService);
+
+  auctions = this.auctionsResource.getAll();
   dateToday = new Date();
-  auctions = httpResource<AuctionItem[]>(() => 'http://localhost:3000/auctions');
 
   translatedError = computed(() => {
     const error = this.auctions.error();
