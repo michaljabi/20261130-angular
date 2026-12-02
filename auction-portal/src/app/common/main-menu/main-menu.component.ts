@@ -43,6 +43,10 @@ interface MenuItem {
           }
         </ul>
       </div>
+      <div class="text-light d-flex gap-2">
+        <a class="btn btn-outline-primary" routerLink="/auctions/add"> Dodaj </a>
+        <a class="btn btn-outline-secondary" routerLink="/auctions/cart"> Koszyk </a>
+      </div>
     </nav>
   `,
 })
