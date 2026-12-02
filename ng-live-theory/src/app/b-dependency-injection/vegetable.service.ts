@@ -24,7 +24,7 @@ export class VegetableService {
 }
 
 /*
-Dla porównania wersja RXJS:
+// Dla porównania wersja RXJS:
 
 export class VegetableService {
   // specjalny Subject, który potrafi jednocześnie odbierać i wysyłać dane:
@@ -34,7 +34,7 @@ export class VegetableService {
     'cucumber',
   ]);
   // odcinamy mu możliwość emisji (.next()) aby bezpiecznie go zwrócić w getAll()
-  private vegetable$ = this.vegetablesSubject.asObservable();
+  vegetable$ = this.vegetablesSubject.asObservable();
 
   // metoda do dodawania elementu do naszej listy warzyw:
   add(veggie: string): void {
@@ -46,26 +46,25 @@ export class VegetableService {
     this.vegetablesSubject.next(vegetables);
   }
 
-  getAll(): Observable<string[]> {
-    return this.vegetable$;
-  }
 }
 */
 
 // Powyżej nie ma tak na prawdę, rocket science — poza tym, że robimy to na podstawie Observables !
 // DLA PORÓWNANIA, zobacz: ... może inaczej — klasycznie
 // Zrobilibyśmy to tak:
+
 /*
 export class VegetableService {
 
-   private vegetables = ['lettuce', 'tomato', 'cucumber'];
+   #vegetables = ['lettuce', 'tomato', 'cucumber'];
+
+   get vegetables(): readonly string[]  {
+      return this.#vegetables;
+   }
 
    add(veggie: string): void {
-     this.vegetables.push(veggie);
+     this.#vegetables.push(veggie);
    }
 
-   getAll(): string[] {
-     return this.vegetables;
-   }
 }
 */
